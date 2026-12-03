@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Мои задачи — To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Мои задачи — главная">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>focus<span class="brand-dot">.</span></span>
+      </a>
+      <span class="date-label" id="today-label"></span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> ВАШЕ ПРОСТРАНСТВО ПРОДУКТИВНОСТИ</div>
+      <h1>Планы становятся<br><span>результатами.</span></h1>
+      <p class="subtitle">Записывайте важное, отмечайте сделанное и двигайтесь вперёд — шаг за шагом.</p>
+    </section>
+
+    <section class="todo-card" aria-label="Список задач">
+      <div class="card-heading">
+        <div>
+          <h2>Мои задачи</h2>
+          <p id="task-summary">Начните с небольшой задачи</p>
+        </div>
+        <div class="progress-ring" id="progress-ring" aria-label="Прогресс выполнения">
+          <span id="progress-value">0%</span>
+        </div>
+      </div>
+
+      <form class="task-form" id="task-form">
+        <label class="sr-only" for="task-input">Новая задача</label>
+        <span class="input-plus" aria-hidden="true">＋</span>
+        <input id="task-input" type="text" maxlength="120" placeholder="Что нужно сделать?" autocomplete="off" required>
+        <button type="submit" class="add-button"><span>Добавить</span><span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="form-hint" id="form-hint" aria-live="polite">Нажмите Enter, чтобы быстро добавить задачу</p>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Фильтр задач">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">Все <span id="count-all">0</span></button>
+          <button class="filter" type="button" data-filter="active" aria-pressed="false">Активные <span id="count-active">0</span></button>
+          <button class="filter" type="button" data-filter="completed" aria-pressed="false">Готово <span id="count-completed">0</span></button>
+        </div>
+        <button class="clear-button" id="clear-completed" type="button">Очистить готовые</button>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <h3>Пока здесь спокойно</h3>
+        <p>Добавьте первую задачу — и пусть день станет продуктивнее.</p>
+      </div>
+
+      <footer class="card-footer">
+        <span><span class="save-dot"></span> Изменения сохраняются автоматически</span>
+        <span id="remaining-label">0 задач осталось</span>
+      </footer>
+    </section>
+
+    <footer class="page-footer">Меньше хаоса — больше фокуса <span>✳</span></footer>
+  </main>
+  <noscript><p class="noscript">Для работы списка задач необходимо включить JavaScript.</p></noscript>
+</body>
+</html>
